@@ -1,59 +1,29 @@
 import React from 'react'
+import AcceptTask from './AcceptTask'
+import NewTask from './NewTask'
+import CompleteTask from './CompleteTask'
+import FailedTask from './FailedTask'
 
-const TaskList = () => {
-  return (
-    <div id='tasklist' className='h-[55%] flex items-center justify-start gap-5 flex-nowrap overflow-x-auto w-full py-5   mt-10'>
-    <div className='flex-shrink-0 h-full w-[300px] bg-yellow-400 rounded-xl'>
-       <div className='flex justify-between items-center px-4 py-2'>
-          <h3 className='bg-red-600 text-sm px-3 py-1 rounded'>High</h3>
-          <h4>20 feb 2024</h4>
-       </div>
-    <h2 className='mt-5 text-xl font-semibold ml-5'>Make a youtube video</h2>
-    <p className='text-sm ml-5 mr-5 mt-5'>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ducimus iusto commodi fugit iste pariatur autem perspiciatis laboriosam nam ut impedit?</p>
-    </div>
-    <div className='flex-shrink-0 h-full w-[300px] bg-yellow-400 rounded-xl'>
-       <div className='flex justify-between items-center px-4 py-2'>
-          <h3 className='bg-red-600 text-sm px-3 py-1 rounded'>High</h3>
-          <h4>20 feb 2024</h4>
-       </div>
-    <h2 className='mt-5 text-xl font-semibold ml-5'>Make a youtube video</h2>
-    <p className='text-sm ml-5 mr-5 mt-5'>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ducimus iusto commodi fugit iste pariatur autem perspiciatis laboriosam nam ut impedit?</p>
-    </div>
-    <div className='flex-shrink-0 h-full w-[300px] bg-yellow-400 rounded-xl'>
-       <div className='flex justify-between items-center px-4 py-2'>
-          <h3 className='bg-red-600 text-sm px-3 py-1 rounded'>High</h3>
-          <h4>20 feb 2024</h4>
-       </div>
-    <h2 className='mt-5 text-xl font-semibold ml-5'>Make a youtube video</h2>
-    <p className='text-sm ml-5 mr-5 mt-5'>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ducimus iusto commodi fugit iste pariatur autem perspiciatis laboriosam nam ut impedit?</p>
-    </div>
-    <div className='flex-shrink-0 h-full w-[300px] bg-yellow-400 rounded-xl'>
-       <div className='flex justify-between items-center px-4 py-2'>
-          <h3 className='bg-red-600 text-sm px-3 py-1 rounded'>High</h3>
-          <h4>20 feb 2024</h4>
-       </div>
-    <h2 className='mt-5 text-xl font-semibold ml-5'>Make a youtube video</h2>
-    <p className='text-sm ml-5 mr-5 mt-5'>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ducimus iusto commodi fugit iste pariatur autem perspiciatis laboriosam nam ut impedit?</p>
-    </div>
-    <div className='flex-shrink-0 h-full w-[300px] bg-yellow-400 rounded-xl'>
-       <div className='flex justify-between items-center px-4 py-2'>
-          <h3 className='bg-red-600 text-sm px-3 py-1 rounded'>High</h3>
-          <h4>20 feb 2024</h4>
-       </div>
-    <h2 className='mt-5 text-xl font-semibold ml-5'>Make a youtube video</h2>
-    <p className='text-sm ml-5 mr-5 mt-5'>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ducimus iusto commodi fugit iste pariatur autem perspiciatis laboriosam nam ut impedit?</p>
-    </div>
-    <div className='flex-shrink-0 h-full w-[300px] bg-yellow-400 rounded-xl'>
-       <div className='flex justify-between items-center px-4 py-2'>
-          <h3 className='bg-red-600 text-sm px-3 py-1 rounded'>High</h3>
-          <h4>20 feb 2024</h4>
-       </div>
-    <h2 className='mt-5 text-xl font-semibold ml-5'>Make a youtube video</h2>
-    <p className='text-sm ml-5 mr-5 mt-5'>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ducimus iusto commodi fugit iste pariatur autem perspiciatis laboriosam nam ut impedit?</p>
-    </div>
-     
-    </div>
-  )
+const TaskList = ({ data }) => {
+    return (
+        <div id='tasklist' className='h-[50%] overflow-x-auto flex items-center justify-start gap-5 flex-nowrap w-full py-1 mt-16'>
+            {data.tasks.map((elem, idx) => {
+                if (elem.active) {
+                    return <AcceptTask key={idx} data={elem} />
+                }
+                if (elem.newTask) {
+                    return <NewTask key={idx} data={elem} />
+                }
+                if (elem.completed) {
+                    return <CompleteTask key={idx} data={elem} />
+                }
+                if (elem.failed) {
+                    return <FailedTask key={idx} data={elem} />
+                }
+
+            })}
+        </div>
+    )
 }
 
 export default TaskList
